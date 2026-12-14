@@ -22,6 +22,43 @@ const KIND_LABEL: Record<Kind, string> = { new: 'New', better: 'Better', fixed: 
 /** Newest first. The top one is expanded; the rest live in a <details>. */
 const RELEASES: Release[] = [
   {
+    version: '0.6.0',
+    date: '14 December 2026',
+    headline: 'Claude can reach your databases with the window closed, and never sees the columns you mark as sensitive.',
+    entries: [
+      {
+        kind: 'new',
+        title: 'MCP in the background',
+        text: 'Close the window and napsql stays in the tray on Windows, or in the menu bar on macOS, still answering Claude. It can start at login, or start by itself the moment a client needs it. Connections nobody uses are closed after ten minutes.'
+      },
+      {
+        kind: 'new',
+        title: 'Sensitive columns stay hidden',
+        text: 'Mark a column as sensitive and MCP clients only ever see •••. napsql asks SQL Server where every result column comes from, through aliases, CTEs and views, and also masks the expressions built on it. A query it cannot check is refused.'
+      },
+      {
+        kind: 'new',
+        title: 'Two more tools for Claude',
+        text: 'get_definition reads the code of procedures, views, functions and triggers. server_activity shows what is running right now and who is blocking whom.'
+      },
+      {
+        kind: 'new',
+        title: 'Notes written by Claude',
+        text: 'When Claude works out what a table or a column is for, it can save it as a note for next time. Every note waits for your confirmation and shows the text it replaces.'
+      },
+      {
+        kind: 'better',
+        title: 'MCP history',
+        text: 'Filter the history by App or MCP. Every statement shows the client that sent it, and the ones napsql refused or you denied are listed too, marked as not run.'
+      },
+      {
+        kind: 'fixed',
+        title: '"Always allow" now sticks',
+        text: 'napsql now tells Claude which of its tools only read. Claude Desktop no longer asks for permission on every query once you have chosen "Always allow".'
+      }
+    ]
+  },
+  {
     version: '0.5.0',
     date: '18 November 2026',
     headline: 'Let Claude change your data, with the safeguards you would want, and walk your server like a folder tree.',

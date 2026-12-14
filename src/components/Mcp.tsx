@@ -12,7 +12,10 @@ const TOOLS = [
   'get_schema',
   'search_objects',
   'describe_table',
+  'get_definition',
+  'server_activity',
   'run_select',
+  'add_note',
   'run_write'
 ]
 
@@ -49,8 +52,16 @@ const GUARANTEES: Array<{ title: string; text: string }> = [
     text: 'run_select accepts SELECT only, with its own timeout and a row cap, so a model can’t drag a whole table out.'
   },
   {
+    title: 'Sensitive columns masked',
+    text: 'Mark a column as sensitive and the client only ever sees •••, even through views and expressions built on it.'
+  },
+  {
     title: 'Local only',
     text: 'The bridge talks to napsql over a local named pipe with a token renewed at every start. No port is opened.'
+  },
+  {
+    title: 'Never out of sight',
+    text: 'With the window closed napsql keeps serving from the tray or the menu bar, its icon always visible. Idle connections close on their own, and a confirmation brings the window back.'
   },
   {
     title: 'Context that travels',
@@ -137,9 +148,10 @@ export function Mcp(): JSX.Element {
           <span className="mcp-kicker">Tools the client gets</span>
           <ul>
             {TOOLS.map((t) => (
-              <li key={t} className={t === 'run_write' ? 'gated' : undefined}>
+              <li key={t} className={t === 'run_write' || t === 'add_note' ? 'gated' : undefined}>
                 {t}
                 {t === 'run_write' && <span> · needs your grant, preview + confirmation</span>}
+                {t === 'add_note' && <span> · saved only when you confirm</span>}
               </li>
             ))}
           </ul>
